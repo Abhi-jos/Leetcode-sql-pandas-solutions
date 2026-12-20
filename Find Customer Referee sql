@@ -1,0 +1,8 @@
+-- Problem:2 Find Cutomer refree
+-- Link - https://leetcode.com/problems/find-customer-referee/?envType=study-plan-v2&envId=top-sql-50
+-- Approach: SQL 
+
+SELECT name
+FROM Customer
+WHERE referee_id != 2
+   OR referee_id IS NULL;
