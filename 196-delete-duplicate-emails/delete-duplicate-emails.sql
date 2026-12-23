@@ -1,12 +1,5 @@
-/* Write your T-SQL query statement below */
-WITH RankedEmails AS (
-    SELECT
-        id,
-        ROW_NUMBER() OVER (
-            PARTITION BY email
-            ORDER BY id ASC
-        ) AS rn
-    FROM Person
-)
-DELETE FROM RankedEmails
-WHERE rn > 1;
+DELETE p1
+FROM Person AS p1
+INNER JOIN Person AS p2
+    ON p1.email = p2.email
+   AND p1.id > p2.id;
